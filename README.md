@@ -56,6 +56,9 @@ The planned App Store would provide an application installation experience
 separate from OS image updates. Its application formats, sources, security
 model, and implementation have not yet been decided.
 
+See [Architecture benefits and trade-offs](./ARCHITECTURE-BENEFITS.md) for
+the rationale and limitations of this approach.
+
 ## Roadmap
 
 1. Evaluate an appropriate Universal Blue base and verify its `bootc` and
