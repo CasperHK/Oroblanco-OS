@@ -37,6 +37,11 @@ These are goals, not claims about features already implemented.
 
 ## How the project fits together
 
+![Conceptual Oroblanco OS architecture showing image builds, bootc deployments, applications, persistent state, and hardware](./assets/system-architecture.jpeg)
+
+This diagram illustrates the intended architecture; the components and tools
+shown are examples, not a record of what has been built or decided.
+
 The planned OS image will describe the system base and its customizations as
 version-controlled build inputs. An OCI image is the packaged result; `bootc`
 can deploy compatible images as operating system updates. An installer image
