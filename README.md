@@ -1,128 +1,81 @@
 # Oroblanco OS
 
-**Pure Hardware. Open Kernel.**  
-*An inclusive, immutable, AI-ready Linux workstation OS with a Rust-powered COSMIC UI—tailored for Asian workflows, validated in Hong Kong, and built for Mini PCs, high-performance laptops, and enterprise or public-sector open-source adoption.*
+**Pure Hardware. Open Kernel.**
 
-![README Banner](./assets/readme-banner.jpeg)
+Oroblanco OS is an early-stage project to build an open, immutable Linux
+workstation for Mini PCs and laptops. The intended foundation is
+[Universal Blue](https://universal-blue.org/) and
+[`bootc`](https://bootc-dev.github.io/bootc/), with a
+[COSMIC](https://system76.com/cosmic/) desktop and attention to Hong Kong and
+Asian workflows.
 
-Oroblanco OS is an immutable, atomic-update operating system engineered for compact Mini PCs and high-performance **Oroblanco Laptops**. Built on [Universal Blue](https://universal-blue.org/) and [`bootc`](https://github.com/containers/bootc) with a **COSMIC** Wayland-native desktop experience written in memory-safe Rust, it pairs a read-only, cloud-native system base with Asian localization, AI integration readiness, and enterprise-grade reliability—making open-source migration practical for everyday users, businesses, and government environments.
+![Oroblanco OS banner](./assets/readme-banner.jpeg)
 
----
+## Current status
 
-## ✨ Key Features
+This repository currently contains the project vision and contributor
+documentation. **There is no buildable OS image, installer, published ISO, or
+automated build pipeline in this repository yet.** The base image and its
+compatibility with COSMIC and `bootc` still need to be selected and verified.
+Do not follow third-party commands to switch or install an Oroblanco OS image
+until the project publishes and verifies one.
 
-- **Memory-Safe COSMIC Wayland UI:** Built around the Rust-based **COSMIC** desktop stack (`libcosmic` / `iced` / Wayland compositor), emphasizing memory safety, responsive native rendering, customizable themes and layouts, and a clean foundation for bespoke workstation UI and applets.
-- **Immutable Architecture & Atomic Rollbacks:** The core operating system is mounted read-only as a standard OCI container image and updated via `bootc upgrade`. If an update causes issues, rebooting into the previous deployment restores a known-good state without dependency hell or broken upgrades.
-- **Mini PCs to High-Performance Oroblanco Laptops:** Designed to scale from desktop/edge Mini PCs to high-performance **Oroblanco Laptops**, with attention to thermal profiles, power management, suspend/resume reliability, display scaling, and consistent workstation workflows on both plugged-in and mobile use.
-- **AI Integration Ready:** Built with containerized and modular AI readiness in mind—supporting local/edge AI workloads, private or internal model/gateway endpoints, and isolated developer/agent environments without polluting the read-only host OS or exposing sensitive workflows unnecessarily.
-- **Asian & Hong Kong Workflow Ready:** Crafted around Asian and bilingual (Traditional Chinese / Simplified Chinese / English) usage habits—prioritizing CJK typography, input method readiness, everyday office/printing workflows, and real-world Hong Kong environmental and network testing.
-- **Vanguard for Enterprise & Government Adoption:** Built to lower the barrier to open-source transition for enterprises and public institutions through declarative builds (`Containerfile`), reproducible system states, verifiable updates, and predictable rollbacks.
-- **Hardware-Tuned Out of the Box:** Includes hardware diagnostics and monitoring utilities (`lm_sensors`, `nvme-cli`, `btop`, `fastfetch`) alongside platform-specific thermal and power configurations.
-- **Modern Sandboxed & Containerized Stack:**
-  - **Desktop Applications:** **Flatpak** (Flathub) isolates GUI applications from the immutable host base.
-  - **Development, AI & Workloads:** **Podman** and **Distrobox** enable isolated environments and workloads without altering system files.
-- **Automated Master ISO & OCI Pipeline:** GitHub Actions builds both the OCI image on GHCR and a bootable `install.iso` via `bootc-image-builder`.
+Testing an existing Universal Blue system on a separate machine can help
+contributors learn about the upstream environment, but that system is not yet
+an Oroblanco OS release.
 
----
+## What we aim to build
 
-## 📁 Repository Structure
+- An image-based operating system with atomic updates and rollback using `bootc`.
+- A COSMIC desktop with Chinese and English input, fonts, and workflows.
+- An Oroblanco App Store for discovering and installing applications.
+- Reliable Mini PC and laptop support, including power and hardware testing.
+- Isolated applications and development or AI workloads where appropriate.
+- Reproducible builds, transparent releases, and a welcoming contributor process.
 
-```text
-oroblanco-os/
-├── .github/
-│   └── workflows/
-│       └── build-iso.yml      # CI/CD pipeline for OCI image & Master ISO builds
-├── build_files/               # Custom systemd units, COSMIC themes/configs, thermal/power rules, and scripts
-├── Containerfile              # Declarative OS image definition
-└── iso-config.toml            # Installer defaults for bootc-image-builder
+These are goals, not claims about features already implemented.
 
-```
+## How the project fits together
 
----
+The planned OS image will describe the system base and its customizations as
+version-controlled build inputs. An OCI image is the packaged result; `bootc`
+can deploy compatible images as operating system updates. An installer image
+would be a separate output built from a verified OS image. The installed
+system's persistent data must be managed separately from the image so updates
+do not replace user data.
 
-## 🚀 Getting Started
+The exact base image, packages, installer configuration, and release process
+have not yet been decided.
 
-### Option 1: Install from the Deployable Master ISO
+The planned App Store would provide an application installation experience
+separate from OS image updates. Its application formats, sources, security
+model, and implementation have not yet been decided.
 
-1. Open the **Actions** (or **Releases**) tab in this repository and download the `oroblanco-os-iso` artifact (`install.iso`).
-2. Write the ISO to a USB drive using [Rufus](https://rufus.ie/), [Balena Etcher](https://etcher.balena.io/), or `dd`.
-3. Boot your target Mini PC or Oroblanco Laptop from the USB drive and follow the installation prompts.
+## Roadmap
 
-### Option 2: Switch an Existing `bootc` / Silverblue System
+1. Evaluate an appropriate Universal Blue base and verify its `bootc` and
+   COSMIC compatibility.
+2. Add a minimal, reproducible OS image definition and document how to build
+   and test it.
+3. Validate boot, networking, updates, rollback, and persistent data in a
+   virtual machine or on dedicated test hardware.
+4. Add and verify an installer image and automated builds.
+5. Develop localization, hardware support, the App Store, and other features
+   incrementally.
 
-If you are already running a compatible Fedora Silverblue or `bootc` system, switch directly to Oroblanco OS:
+## Contributing
 
-```bash
-sudo bootc switch ghcr.io/<your-github-username>/oroblanco-os:latest
-sudo systemctl reboot
+Documentation, research, testing, design, and code contributions are welcome.
+Start with [CONTRIBUTING.md](./CONTRIBUTING.md) for the current priorities,
+how to propose work, and the pull request process. Please discuss substantial
+changes before implementing them.
 
-```
+## License and trademarks
 
----
+The project license has not yet been specified. This must be resolved before
+contributors can rely on stated terms for using or redistributing project
+contents.
 
-## 🔄 Updating & Rollbacks
-
-Manage system versions cleanly as container images:
-
-```bash
-# Stage the latest OS image update
-sudo bootc upgrade
-
-# Reboot to apply the new deployment
-sudo systemctl reboot
-
-```
-
-To revert to the previous version at any time:
-
-```bash
-sudo bootc rollback
-sudo systemctl reboot
-
-```
-
----
-
-## 🛠️ Building Locally
-
-Build the OCI image and generate a local bootable ISO using Docker/Podman with privileged mode:
-
-```bash
-# 1. Build the OCI image locally
-docker build -t oroblanco-os:local -f Containerfile .
-
-# 2. Generate the bootable ISO via bootc-image-builder
-mkdir -p output
-sudo docker run --rm -it --privileged --pull=newer \
-  --security-opt label=type:unconfined_t \
-  -v $(pwd)/iso-config.toml:/config.toml:ro \
-  -v $(pwd)/output:/output \
-  -v /var/lib/containers/storage:/var/lib/containers/storage \
-  quay.io/centos-bootc/bootc-image-builder:latest \
-  --type iso \
-  --local \
-  oroblanco-os:local
-
-```
-
-The resulting ISO will be output to `output/bootiso/install.iso`.
-
----
-
-## 🗺️ Roadmap
-
-* [x] Initial `Containerfile` based on Universal Blue Silverblue
-* [x] Automated GitHub Actions workflow for GHCR image & ISO generation
-* [ ] Rust-based COSMIC desktop UI customization, CJK typography/layout tuning, and custom applets
-* [ ] Hong Kong user testbed & Asian localization tuning (input methods, office/printing workflows)
-* [ ] AI Integration Ready baseline (containerized runtime readiness, local/private model & workflow support)
-* [ ] `cosign` image signing & auditability documentation for enterprise/government pilots
-* [ ] Hardware profiles for Oroblanco Mini PC lines and high-performance Oroblanco Laptop prototypes
-
----
-
-## 📜 Trademark & License Notice
-
-* Built upon open-source upstream projects including Fedora, Universal Blue, `bootc`, and COSMIC.
-* *Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.* Oroblanco OS is an independent operating system project.
-* Licensed under the [MIT License](https://www.google.com/search?q=LICENSE) (or your chosen open-source license).
+Linux is the registered trademark of Linus Torvalds. Fedora, Universal Blue,
+COSMIC, and other project names belong to their respective owners; Oroblanco OS
+is an independent project.
