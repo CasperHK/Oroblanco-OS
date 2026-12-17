@@ -3,6 +3,8 @@
 **Pure Hardware. Open Kernel.**  
 *An inclusive, immutable, AI-ready Linux workstation OS with a Rust-powered COSMIC UI—tailored for Asian workflows, validated in Hong Kong, and built for Mini PCs, high-performance laptops, and enterprise or public-sector open-source adoption.*
 
+![README Banner](./assets/readme-banner.jpeg)
+
 Oroblanco OS is an immutable, atomic-update operating system engineered for compact Mini PCs and high-performance **Oroblanco Laptops**. Built on [Universal Blue](https://universal-blue.org/) and [`bootc`](https://github.com/containers/bootc) with a **COSMIC** Wayland-native desktop experience written in memory-safe Rust, it pairs a read-only, cloud-native system base with Asian localization, AI integration readiness, and enterprise-grade reliability—making open-source migration practical for everyday users, businesses, and government environments.
 
 ---
