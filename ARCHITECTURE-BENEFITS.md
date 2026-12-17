@@ -65,13 +65,50 @@ data. Independent applications and containers still need security updates.
 
 ## Trade-offs
 
-- Multiple images and runtimes can use additional storage, though layers and
-  runtimes may be shared.
-- Users and contributors need to learn which changes belong in the system
-  image, an application sandbox, a container, or persistent storage.
-- Sandboxed applications may need explicit permissions or additional
-  integration for files, devices, and desktop features.
-- Maintaining image builds, application sources, updates, and backups adds
-  operational work.
+### Storage overhead
+
+Different Flatpak runtimes, container images, and OS deployments can consume
+additional disk space. Layers and runtimes may be shared, so the actual overhead
+depends on the software installed and the deployments retained. Smaller
+drives may need closer monitoring and occasional cleanup.
+
+### Permissions and convenience
+
+Sandboxed applications may not be able to access a folder, USB device, or
+another application's tools without appropriate permissions or integration.
+Portals can provide access to selected resources, while tools such as Flatseal
+can help inspect and adjust Flatpak permissions. Extra access can reduce
+isolation, so it should be granted only when needed.
+
+### Desktop and development integration
+
+Fonts, Chinese input methods, dark mode, and cursor themes may not behave
+consistently across all sandboxed applications and desktop environments.
+These cases need testing, particularly for CJK and Wayland workflows.
+
+An editor installed as a Flatpak may not directly see tools on the host or in
+a Distrobox. Depending on the editor and setup, integration may require
+configuration, a supported remote development workflow, or running the editor
+in the development environment instead.
+
+### A different way to install software
+
+Users need to decide which changes belong in the OS image, a desktop
+application, a development container, or persistent storage. Installing a
+temporary command-line tool can take more thought than using a traditional
+host package manager. Some tools also need host or hardware access that a
+container cannot provide without additional configuration.
+
+### System changes and restarts
+
+Changes to the image, such as adding some drivers, kernel modules, or core
+packages, generally require building and deploying a new image and rebooting
+to use the new deployment. This can slow down experimentation compared with
+installing a package directly on a mutable system. The precise workflow and
+restart frequency depend on the change and have not yet been established for
+Oroblanco OS.
+
+These trade-offs may not suit every user or workload. Maintaining image
+builds, application sources, updates, and backups also adds operational work.
 
 See the [README](./README.md) for the current project status and roadmap.
